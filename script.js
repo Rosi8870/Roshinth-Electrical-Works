@@ -223,68 +223,79 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // === Gallery Lightbox ===
     const galleryItems = document.querySelectorAll(".gallery-item");
-    let currentIndex = 0;
+    if (galleryItems.length > 0) {
+        let currentIndex = 0;
 
-    // Build Lightbox DOM dynamically
-    const lightbox = document.createElement("div");
-    lightbox.id = "lightbox";
-    // Using inline style here to handle layout, CSS handles rest
-    lightbox.style.position = 'fixed';
-    lightbox.style.top = '0'; lightbox.style.left = '0';
-    lightbox.style.width = '100%'; lightbox.style.height = '100%';
-    lightbox.style.display = 'none';
-    lightbox.style.justifyContent = 'center';
-    lightbox.style.alignItems = 'center';
-    lightbox.style.zIndex = '3000';
-    lightbox.innerHTML = `
-      <span class="close"><i class="fas fa-times"></i></span>
-      <img class="lightbox-img" />
-      <span class="prev"><i class="fas fa-chevron-left"></i></span>
-      <span class="next"><i class="fas fa-chevron-right"></i></span>
-    `;
-    document.body.appendChild(lightbox);
+        // Build Lightbox DOM dynamically
+        const lightbox = document.createElement("div");
+        lightbox.id = "lightbox";
+        // Using inline style here to handle layout, CSS handles rest
+        lightbox.style.position = 'fixed';
+        lightbox.style.top = '0'; lightbox.style.left = '0';
+        lightbox.style.width = '100%'; lightbox.style.height = '100%';
+        lightbox.style.display = 'none';
+        lightbox.style.justifyContent = 'center';
+        lightbox.style.alignItems = 'center';
+        lightbox.style.zIndex = '3000';
+        lightbox.innerHTML = `
+          <span class="close" aria-label="Close lightbox"><i class="fas fa-times"></i></span>
+          <img class="lightbox-img" alt="Project preview" />
+          <span class="prev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></span>
+          <span class="next" aria-label="Next image"><i class="fas fa-chevron-right"></i></span>
+        `;
+        document.body.appendChild(lightbox);
 
-    const lightboxImg = lightbox.querySelector(".lightbox-img");
-    const closeBtn = lightbox.querySelector(".close");
-    const prevBtn = lightbox.querySelector(".prev");
-    const nextBtn = lightbox.querySelector(".next");
+        const lightboxImg = lightbox.querySelector(".lightbox-img");
+        const closeBtn = lightbox.querySelector(".close");
+        const prevBtn = lightbox.querySelector(".prev");
+        const nextBtn = lightbox.querySelector(".next");
 
-    // Remove skeleton if already cached and loaded
-    document.querySelectorAll('.gallery-item img').forEach(img => {
-        if (img.complete && img.naturalWidth > 0) {
-            const item = img.closest('.gallery-item');
-            if (item) item.classList.remove('skeleton');
-        }
-    });
+        // Remove skeleton if already cached and loaded
+        document.querySelectorAll('.gallery-item img').forEach(img => {
+            if (img.complete && img.naturalWidth > 0) {
+                const item = img.closest('.gallery-item');
+                if (item) item.classList.remove('skeleton');
+            }
+        });
 
-    const showImage = (index) => {
-        currentIndex = index;
-        const img = galleryItems[index].querySelector('img');
-        if(!img) return;
-        lightboxImg.src = img.currentSrc || img.src;
-        // Subtle fade effect
-        lightboxImg.style.opacity = '0';
-        lightboxImg.style.transform = 'scale(0.95)';
-        setTimeout(() => {
-            lightboxImg.style.transition = 'all 0.4s ease';
-            lightboxImg.style.opacity = '1';
-            lightboxImg.style.transform = 'scale(1)';
-        }, 50);
-        lightbox.style.display = "flex";
-    };
+        const showImage = (index) => {
+            currentIndex = index;
+            const img = galleryItems[index].querySelector('img');
+            if (!img) return;
+            lightboxImg.src = img.currentSrc || img.src;
+            lightboxImg.alt = img.alt || 'Project preview';
+            // Subtle fade effect
+            lightboxImg.style.opacity = '0';
+            lightboxImg.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                lightboxImg.style.transition = 'all 0.4s ease';
+                lightboxImg.style.opacity = '1';
+                lightboxImg.style.transform = 'scale(1)';
+            }, 50);
+            lightbox.style.display = "flex";
+        };
 
-    galleryItems.forEach((img, index) => {
-        img.addEventListener("click", () => showImage(index));
-    });
+        galleryItems.forEach((img, index) => {
+            img.addEventListener("click", () => showImage(index));
+        });
 
-    closeBtn.addEventListener("click", () => lightbox.style.display = "none");
-    prevBtn.addEventListener("click", () => showImage((currentIndex - 1 + galleryItems.length) % galleryItems.length));
-    nextBtn.addEventListener("click", () => showImage((currentIndex + 1) % galleryItems.length));
+        closeBtn.addEventListener("click", () => lightbox.style.display = "none");
+        prevBtn.addEventListener("click", () => showImage((currentIndex - 1 + galleryItems.length) % galleryItems.length));
+        nextBtn.addEventListener("click", () => showImage((currentIndex + 1) % galleryItems.length));
 
-    // Close on background click
-    lightbox.addEventListener('click', (e) => {
-        if(e.target === lightbox) lightbox.style.display = "none";
-    });
+        // Close on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) lightbox.style.display = "none";
+        });
+
+        // Keyboard navigation (Escape, Left, Right)
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.style.display !== 'flex') return;
+            if (e.key === 'Escape') lightbox.style.display = 'none';
+            if (e.key === 'ArrowLeft') showImage((currentIndex - 1 + galleryItems.length) % galleryItems.length);
+            if (e.key === 'ArrowRight') showImage((currentIndex + 1) % galleryItems.length);
+        });
+    }
 
     // Smooth active state for navigation based on scroll
     const sections = document.querySelectorAll('section');
