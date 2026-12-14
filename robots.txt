@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /quotation.html
-
-Sitemap: https://roshinthelectricalworks.in/sitemap.xml
