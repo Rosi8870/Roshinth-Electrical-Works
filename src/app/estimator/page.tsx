@@ -6,17 +6,17 @@ export const metadata: Metadata = {
   description:
     'Calculate your home or commercial electrical load (kW), single vs 3-phase requirement, MCB/RCCB sizing, and inverter backup capacity in Nagercoil & Kanyakumari.',
   alternates: {
-    canonical: 'https://roshinthelectricalworks.in/estimator',
+    canonical: 'https://roshinth-electrical-works.vercel.app/estimator',
   },
   openGraph: {
     title: 'Electrical Load & Estimate Calculator | Roshinth Electrical Works',
     description:
       'Instant electrical load, phase, breaker, and inverter sizing calculator for homes and commercial buildings in Nagercoil & Kanyakumari.',
     type: 'website',
-    url: 'https://roshinthelectricalworks.in/estimator',
+    url: 'https://roshinth-electrical-works.vercel.app/estimator',
     images: [
       {
-        url: 'https://roshinthelectricalworks.in/og-banner.jpg',
+        url: 'https://roshinth-electrical-works.vercel.app/og-banner.jpg',
         width: 1200,
         height: 630,
         alt: 'Electrical Load Calculator - Roshinth Electrical Works',

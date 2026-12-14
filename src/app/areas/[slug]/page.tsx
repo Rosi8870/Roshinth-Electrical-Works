@@ -31,17 +31,17 @@ export async function generateMetadata({
       `Emergency electrician ${area.name}`,
     ],
     alternates: {
-      canonical: `https://roshinthelectricalworks.in/areas/${area.slug}`,
+      canonical: `https://roshinth-electrical-works.vercel.app/areas/${area.slug}`,
     },
     openGraph: {
       title,
       description,
       type: 'website',
       locale: 'en_IN',
-      url: `https://roshinthelectricalworks.in/areas/${area.slug}`,
+      url: `https://roshinth-electrical-works.vercel.app/areas/${area.slug}`,
       images: [
         {
-          url: 'https://roshinthelectricalworks.in/og-banner.jpg',
+          url: 'https://roshinth-electrical-works.vercel.app/og-banner.jpg',
           width: 1200,
           height: 630,
           alt: `Roshinth Electrical Works - Electrician in ${area.name}`,
@@ -52,7 +52,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://roshinthelectricalworks.in/og-banner.jpg'],
+      images: ['https://roshinth-electrical-works.vercel.app/og-banner.jpg'],
     },
   };
 }
@@ -74,13 +74,13 @@ export default async function AreaLandingPage({
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://roshinthelectricalworks.in/',
+        item: 'https://roshinth-electrical-works.vercel.app/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: `Electrician in ${area.name}`,
-        item: `https://roshinthelectricalworks.in/areas/${area.slug}`,
+        item: `https://roshinth-electrical-works.vercel.app/areas/${area.slug}`,
       },
     ],
   };
@@ -91,7 +91,7 @@ export default async function AreaLandingPage({
     serviceType: `Electrician & Automation Services in ${area.name}`,
     provider: {
       '@type': 'Electrician',
-      '@id': 'https://roshinthelectricalworks.in/#business',
+      '@id': 'https://roshinth-electrical-works.vercel.app/#business',
       name: 'Roshinth Electrical Works',
       telephone: '+91-8220296610',
     },

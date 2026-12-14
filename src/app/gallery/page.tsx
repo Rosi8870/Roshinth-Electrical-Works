@@ -12,17 +12,17 @@ export const metadata: Metadata = {
     'Church electrical installation',
   ],
   alternates: {
-    canonical: 'https://roshinthelectricalworks.in/gallery',
+    canonical: 'https://roshinth-electrical-works.vercel.app/gallery',
   },
   openGraph: {
     title: 'Electrical Projects Gallery in Nagercoil & Kanyakumari | Roshinth Electrical Works',
     description:
       'Real project photos from residential and commercial electrical work across Nagercoil and Kanyakumari district.',
     type: 'website',
-    url: 'https://roshinthelectricalworks.in/gallery',
+    url: 'https://roshinth-electrical-works.vercel.app/gallery',
     images: [
       {
-        url: 'https://roshinthelectricalworks.in/commercial-wiring-upgrade-nagercoil.jpg',
+        url: 'https://roshinth-electrical-works.vercel.app/commercial-wiring-upgrade-nagercoil.jpg',
         width: 1200,
         height: 630,
         alt: 'Electrical Projects Gallery Nagercoil Roshinth Electrical Works',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Electrical Projects Gallery in Nagercoil & Kanyakumari',
     description: 'Browse real electrician project photos from Nagercoil and Kanyakumari.',
-    images: ['https://roshinthelectricalworks.in/commercial-wiring-upgrade-nagercoil.jpg'],
+    images: ['https://roshinth-electrical-works.vercel.app/commercial-wiring-upgrade-nagercoil.jpg'],
   },
 };
 
@@ -41,7 +41,7 @@ const gallerySchema = {
   '@context': 'https://schema.org',
   '@type': 'ImageGallery',
   name: 'Roshinth Electrical Works Project Gallery',
-  url: 'https://roshinthelectricalworks.in/gallery',
+  url: 'https://roshinth-electrical-works.vercel.app/gallery',
   description:
     'Electrical project gallery featuring residential and commercial works in Nagercoil and Kanyakumari.',
 };
@@ -54,13 +54,13 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://roshinthelectricalworks.in/',
+      item: 'https://roshinth-electrical-works.vercel.app/',
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'Projects Gallery',
-      item: 'https://roshinthelectricalworks.in/gallery',
+      item: 'https://roshinth-electrical-works.vercel.app/gallery',
     },
   ],
 };

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     'Inverter UPS solar wiring Nagercoil',
   ],
   alternates: {
-    canonical: 'https://roshinthelectricalworks.in/',
+    canonical: 'https://roshinth-electrical-works.vercel.app/',
   },
   openGraph: {
     title: 'Best Electrician in Nagercoil & Kanyakumari | Roshinth Electrical Works',
@@ -31,10 +31,10 @@ export const metadata: Metadata = {
       'Trusted local electrician for homes, shops, churches, and commercial buildings in Nagercoil and Kanyakumari district.',
     type: 'website',
     locale: 'en_IN',
-    url: 'https://roshinthelectricalworks.in/',
+    url: 'https://roshinth-electrical-works.vercel.app/',
     images: [
       {
-        url: 'https://roshinthelectricalworks.in/og-banner.jpg',
+        url: 'https://roshinth-electrical-works.vercel.app/og-banner.jpg',
         width: 1200,
         height: 630,
         alt: 'Roshinth Electrical Works Nagercoil & Kanyakumari',
@@ -46,17 +46,17 @@ export const metadata: Metadata = {
     title: 'Best Electrician in Nagercoil & Kanyakumari | Roshinth Electrical Works',
     description:
       '30+ years of experience in electrical wiring, upgrades, and maintenance across Nagercoil and Kanyakumari.',
-    images: ['https://roshinthelectricalworks.in/og-banner.jpg'],
+    images: ['https://roshinth-electrical-works.vercel.app/og-banner.jpg'],
   },
 };
 
 const electricianSchema = {
   '@context': 'https://schema.org',
   '@type': 'Electrician',
-  '@id': 'https://roshinthelectricalworks.in/#business',
+  '@id': 'https://roshinth-electrical-works.vercel.app/#business',
   name: 'Roshinth Electrical Works',
-  image: 'https://roshinthelectricalworks.in/roshinth-electrical-works-logo-nagercoil.png',
-  url: 'https://roshinthelectricalworks.in/',
+  image: 'https://roshinth-electrical-works.vercel.app/roshinth-electrical-works-logo-nagercoil.png',
+  url: 'https://roshinth-electrical-works.vercel.app/',
   priceRange: '$$',
   telephone: '+91-8220296610',
   email: 'roshinthelectricalworks@gmail.com',

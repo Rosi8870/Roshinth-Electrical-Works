@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/quotation', '/quotation.html'],
     },
-    sitemap: 'https://roshinthelectricalworks.in/sitemap.xml',
+    sitemap: 'https://roshinth-electrical-works.vercel.app/sitemap.xml',
   };
 }
 
